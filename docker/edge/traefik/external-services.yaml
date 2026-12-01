@@ -91,6 +91,20 @@ http:
       service: openbao
       tls: {}
 
+    pdm:
+      rule: 'Host(`pdm.{{ env "DOMAIN" }}`)'
+      entryPoints: [websecure]
+      middlewares: [crowdsec, mgmt-only]
+      service: pdm
+      tls: {}
+
+    pbs:
+      rule: 'Host(`pbs.{{ env "DOMAIN" }}`)'
+      entryPoints: [websecure]
+      middlewares: [crowdsec, mgmt-only]
+      service: pbs
+      tls: {}
+
   services:
     pve:
       loadBalancer:
@@ -162,6 +176,18 @@ http:
         serversTransport: self-signed
         servers:
           - url: 'https://{{ env "OPENBAO_IP" }}:8200'
+
+    pdm:
+      loadBalancer:
+        serversTransport: self-signed
+        servers:
+          - url: 'https://{{ env "PDM_IP" }}:8443'
+
+    pbs:
+      loadBalancer:
+        serversTransport: self-signed
+        servers:
+          - url: 'https://{{ env "PDM_IP" }}:8007'
 
   serversTransports:
     self-signed:
