@@ -30,6 +30,7 @@ services:
       MGMT_SOURCES: ${MGMT_SOURCES:?}
       OBSERVABILITY_IP: ${OBSERVABILITY_IP:?}
       OPENBAO_IP: ${OPENBAO_IP:?}
+      PDM_IP: ${PDM_IP:?}
     configs:
       - source: static
         target: /etc/traefik/traefik.yml
