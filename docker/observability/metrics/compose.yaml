@@ -21,9 +21,10 @@ services:
   pve-exporter:
     image: prompve/prometheus-pve-exporter:3.12.0
     restart: unless-stopped
-    env_file:
-      - pve-exporter.sops.env
     environment:
+      PVE_USER: ${PVE_USER:?}
+      PVE_TOKEN_NAME: ${PVE_TOKEN_NAME:?}
+      PVE_TOKEN_VALUE: ${PVE_TOKEN_VALUE:?}
       PVE_VERIFY_SSL: "false"
 
   opnsense-exporter:
@@ -38,8 +39,9 @@ services:
       - --exporter.disable-ipsec
       - --exporter.disable-openvpn
       - --web.listen-address=:8080
-    env_file:
-      - opnsense-exporter.sops.env
+    environment:
+      OPNSENSE_EXPORTER_OPS_API_KEY: ${OPNSENSE_EXPORTER_OPS_API_KEY:?}
+      OPNSENSE_EXPORTER_OPS_API_SECRET: ${OPNSENSE_EXPORTER_OPS_API_SECRET:?}
 
 configs:
   victoriametrics-scrape:
