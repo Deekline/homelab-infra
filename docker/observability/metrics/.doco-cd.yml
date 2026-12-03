@@ -1,0 +1,6 @@
+external_secrets:
+  PVE_USER: kv:secret:docker/metrics/pve-exporter:user
+  PVE_TOKEN_NAME: kv:secret:docker/metrics/pve-exporter:token_name
+  PVE_TOKEN_VALUE: kv:secret:docker/metrics/pve-exporter:token_value
+  OPNSENSE_EXPORTER_OPS_API_KEY: kv:secret:docker/metrics/opnsense-exporter:api_key
+  OPNSENSE_EXPORTER_OPS_API_SECRET: kv:secret:docker/metrics/opnsense-exporter:api_secret
