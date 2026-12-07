@@ -37,7 +37,6 @@ providers:
 
 api:
   dashboard: true
-  insecure: true
 
 metrics:
   prometheus:
