@@ -105,6 +105,13 @@ http:
       service: pbs
       tls: {}
 
+    traefik-dashboard:
+      rule: 'Host(`traefik.{{ env "DOMAIN" }}`)'
+      entryPoints: [websecure]
+      middlewares: [crowdsec, mgmt-only, authelia]
+      service: api@internal
+      tls: {}
+
   services:
     pve:
       loadBalancer:
