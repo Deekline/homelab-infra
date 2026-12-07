@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:best-practices"],
+  "minimumReleaseAge": "3 days",
   "ignorePaths": ["**/secrets.yaml", "**/*.sops.*"],
   "labels": ["renovate", "dependencies"],
   "enabledManagers": ["flux", "kubernetes", "helm-values", "github-actions", "docker-compose"],
