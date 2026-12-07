@@ -1,6 +1,6 @@
 services:
   victoriametrics:
-    image: victoriametrics/victoria-metrics:v1.157.0
+    image: victoriametrics/victoria-metrics:v1.158.0
     restart: unless-stopped
     command:
       - -storageDataPath=/storage
@@ -28,7 +28,7 @@ services:
       PVE_VERIFY_SSL: "false"
 
   opnsense-exporter:
-    image: ghcr.io/athennamind/opnsense-exporter:0.0.20
+    image: ghcr.io/athennamind/opnsense-exporter:0.0.23
     restart: unless-stopped
     command:
       - --opnsense.protocol=https
