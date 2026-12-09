@@ -112,6 +112,13 @@ http:
       service: api@internal
       tls: {}
 
+    hubble:
+      rule: 'Host(`hubble.{{ env "DOMAIN" }}`)'
+      entryPoints: [websecure]
+      middlewares: [crowdsec, mgmt-only, authelia]
+      service: gateway
+      tls: {}
+
   services:
     pve:
       loadBalancer:

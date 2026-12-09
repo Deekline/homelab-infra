@@ -3,6 +3,7 @@ kind: Namespace
 metadata:
   labels:
     name: actual-budget
+    gateway-access: public
   name: actual-budget
 ---
 apiVersion: apps/v1

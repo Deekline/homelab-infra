@@ -1,3 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    name: paperless
+    gateway-access: public
+  name: paperless
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
