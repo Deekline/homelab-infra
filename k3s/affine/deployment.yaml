@@ -4,6 +4,7 @@ kind: Namespace
 metadata:
   labels:
     name: affine
+    gateway-access: public
   name: affine
 
 ---

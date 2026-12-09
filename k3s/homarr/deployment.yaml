@@ -1,4 +1,12 @@
 apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    name: homarr
+    gateway-access: public
+  name: homarr
+---
+apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: homarr

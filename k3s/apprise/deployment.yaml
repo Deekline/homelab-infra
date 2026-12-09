@@ -4,6 +4,7 @@ kind: Namespace
 metadata:
   labels:
     name: apprise
+    gateway-access: public
   name: apprise
 
 ---

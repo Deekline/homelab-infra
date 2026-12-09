@@ -3,6 +3,7 @@ kind: Namespace
 metadata:
   labels:
     name: calibre-web
+    gateway-access: public
   name: calibre-web
 ---
 apiVersion: apps/v1
