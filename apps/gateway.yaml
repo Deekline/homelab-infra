@@ -12,3 +12,6 @@ spec:
   prune: true
   wait: true
   timeout: 3m
+  dependsOn:
+    - name: crds
+    - name: cilium-values
