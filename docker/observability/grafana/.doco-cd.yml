@@ -1,0 +1,3 @@
+external_secrets:
+  GF_SECURITY_ADMIN_USER: kv:secret:docker/grafana/admin:user
+  GF_SECURITY_ADMIN_PASSWORD: kv:secret:docker/grafana/admin:password

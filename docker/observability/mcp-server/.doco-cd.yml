@@ -1,0 +1,4 @@
+external_secrets:
+  DEPLOY_KEY_B64: kv:secret:docker/mcp-server/repo-sync:deploy_key_b64
+  MCP_BEARER_TOKEN: kv:secret:docker/mcp-server/server:bearer_token
+  MCP_KUBECONFIG_B64: kv:secret:docker/mcp-server/server:kubeconfig_b64

@@ -11,9 +11,9 @@ services:
     depends_on:
       grafana-init:
         condition: service_completed_successfully
-    env_file:
-      - .sops.env
     environment:
+      GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER:?}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:?}
       GF_SECURITY_ALLOW_EMBEDDING: "true"
       GF_SERVER_ROOT_URL: https://grafana.${DOMAIN:?}
       GF_PLUGINS_PREINSTALL_SYNC: victoriametrics-logs-datasource@0.33.1
