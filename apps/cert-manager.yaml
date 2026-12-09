@@ -11,3 +11,5 @@ spec:
   path: ./k3s/cert-manager
   prune: true
   timeout: 3m
+  dependsOn:
+    - name: external-secrets-config

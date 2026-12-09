@@ -11,3 +11,5 @@ spec:
   path: ./k3s/nfs-storageclasses
   prune: true
   timeout: 3m
+  dependsOn:
+    - name: nfs-csi-driver-values

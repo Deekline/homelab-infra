@@ -11,6 +11,8 @@ spec:
   path: ./k3s/immich
   prune: true
   timeout: 3m
+  dependsOn:
+    - name: cloudnativepg-values
   postBuild:
     substituteFrom:
       - kind: Secret
