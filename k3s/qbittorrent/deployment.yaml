@@ -21,7 +21,7 @@ spec:
         fsGroup: 3006
       containers:
         - name: gluetun
-          image: qmcgaw/gluetun:latest
+          image: qmcgaw/gluetun:latest@sha256:27a9e65748a81c727f20c582155b1e9d0d4257f007ec7ff168c4629524f6886f
           securityContext:
             capabilities:
               add:
@@ -58,7 +58,7 @@ spec:
               cpu: 250m
               memory: 128Mi
         - name: qbittorrent
-          image: lscr.io/linuxserver/qbittorrent:5.2.3_v2.0.13-ls469
+          image: lscr.io/linuxserver/qbittorrent:5.2.3_v2.0.13-ls469@sha256:b024436f8ca665d16d9a997d26fd27fdf867ee5566ba09f32764e7b2976d3e02
           ports:
             - containerPort: 8080
           env:
