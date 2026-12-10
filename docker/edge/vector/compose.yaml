@@ -1,6 +1,6 @@
 services:
   vector:
-    image: timberio/vector:0.63.0-debian
+    image: timberio/vector:0.63.0-debian@sha256:66a72f7c2ba5e0a8a188cf8d5ea50eb7f9802b24150190fed33e577eb60bba54
     restart: unless-stopped
     hostname: edge
     read_only: true

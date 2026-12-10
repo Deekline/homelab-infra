@@ -1,12 +1,12 @@
 services:
   alertmanager-init:
-    image: busybox:1.38.0
+    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
     command: ["chown", "-R", "65534:65534", "/alertmanager"]
     volumes:
       - /srv/data/alertmanager:/alertmanager
 
   alertmanager:
-    image: prom/alertmanager:v0.35.1
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
     restart: unless-stopped
     depends_on:
       alertmanager-init:
