@@ -1,0 +1,2 @@
+external_secrets:
+  BOUNCER_KEY_traefik: kv:secret:docker/edge/crowdsec:bouncer_key_traefik

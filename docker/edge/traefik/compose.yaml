@@ -15,10 +15,9 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    env_file:
-      - cloudflare.sops.env
-      - ../crowdsec/bouncer.sops.env
     environment:
+      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN:?}
+      BOUNCER_KEY_traefik: ${BOUNCER_KEY_traefik:?}
       DOMAIN: ${DOMAIN:?}
       GATEWAY_IP: ${GATEWAY_IP:?}
       PVE_IP: ${PVE_IP:?}

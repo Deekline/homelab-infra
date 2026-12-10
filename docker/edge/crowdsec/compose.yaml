@@ -5,9 +5,8 @@ services:
     cap_drop: [ALL]
     cap_add: [SETUID, SETGID, DAC_OVERRIDE, KILL]
     security_opt: ["no-new-privileges:true"]
-    env_file:
-      - bouncer.sops.env
     environment:
+      BOUNCER_KEY_traefik: ${BOUNCER_KEY_traefik:?}
       COLLECTIONS: crowdsecurity/traefik crowdsecurity/linux
       CUSTOM_HOSTNAME: edge
       OBSERVABILITY_IP: ${OBSERVABILITY_IP:?}

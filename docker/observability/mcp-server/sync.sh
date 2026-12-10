@@ -6,6 +6,8 @@ REPOS="homelab-infra homelab-provisioning homelab-docs homelab-ai-copilot"
 : "${GITEA_SSH_PORT:?}"
 : "${GITEA_USER:?}"
 
+git config --global --add safe.directory '*'
+
 mkdir -p "${HOME}/.ssh"
 echo "${DEPLOY_KEY_B64}" | base64 -d > "${HOME}/.ssh/id_ed25519"
 chmod 600 "${HOME}/.ssh/id_ed25519"
