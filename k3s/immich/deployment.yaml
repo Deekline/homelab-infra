@@ -121,7 +121,7 @@ spec:
         fsGroup: 3004
       initContainers:
         - name: fix-cache-permissions
-          image: busybox:latest
+          image: busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
           command: ["sh", "-c", "chown -R 1000:3004 /cache && chmod 775 /cache"]
           volumeMounts:
             - name: model-cache
