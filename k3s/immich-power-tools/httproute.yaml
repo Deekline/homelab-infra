@@ -8,7 +8,7 @@ spec:
     - name: cilium-gateway
       namespace: gateway
   hostnames:
-    - "immich-tools.d-kline.org"
+    - "immich-tools.${DOMAIN}"
   rules:
     - timeouts:
         request: 0s

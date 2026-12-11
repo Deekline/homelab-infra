@@ -17,7 +17,7 @@ spec:
     - name: https
       protocol: HTTPS
       port: 443
-      hostname: "*.d-kline.org"
+      hostname: "*.${DOMAIN}"
       tls:
         mode: Terminate
         certificateRefs:

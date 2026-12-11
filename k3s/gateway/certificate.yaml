@@ -9,5 +9,5 @@ spec:
     name: cloudflare-letsencrypt
     kind: ClusterIssuer
   dnsNames:
-    - "d-kline.org"
-    - "*.d-kline.org"
+    - "${DOMAIN}"
+    - "*.${DOMAIN}"

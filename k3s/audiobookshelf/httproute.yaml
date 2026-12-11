@@ -8,7 +8,7 @@ spec:
     - name: cilium-gateway
       namespace: gateway
   hostnames:
-    - "audiobookshelf.d-kline.org"
+    - "audiobookshelf.${DOMAIN}"
   rules:
     - backendRefs:
         - name: audiobookshelf

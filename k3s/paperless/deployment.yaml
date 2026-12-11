@@ -60,7 +60,7 @@ spec:
                   name: paperless-secret-key
                   key: secret-key
             - name: PAPERLESS_URL
-              value: https://paperless.d-kline.org
+              value: https://paperless.${DOMAIN}
             - name: PAPERLESS_ALLOWED_HOSTS
               value: "*"
             - name: PAPERLESS_TIKA_ENABLED
@@ -76,7 +76,7 @@ spec:
             - name: PAPERLESS_CONSUMER_POLLING
               value: "10"
             - name: PAPERLESS_CSRF_TRUSTED_ORIGINS
-              value: https://paperless.d-kline.org
+              value: https://paperless.${DOMAIN}
             - name: PAPERLESS_TIME_ZONE
               value: Europe/Warsaw
             - name: PAPERLESS_TASK_WORKERS
