@@ -13,6 +13,10 @@ spec:
   timeout: 3m
   dependsOn:
     - name: media-storage
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-vars
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment

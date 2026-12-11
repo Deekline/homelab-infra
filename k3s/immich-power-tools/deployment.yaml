@@ -39,7 +39,7 @@ spec:
             - name: IMMICH_URL
               value: http://immich-server.immich.svc.cluster.local:2283
             - name: EXTERNAL_IMMICH_URL
-              value: https://immich.d-kline.org
+              value: https://immich.${DOMAIN}
             - name: IMMICH_API_KEY
               valueFrom:
                 secretKeyRef:

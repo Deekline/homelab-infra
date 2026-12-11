@@ -111,11 +111,11 @@ spec:
             - name: AFFINE_INDEXER_ENABLED
               value: "false"
             - name: AFFINE_SERVER_HOST
-              value: affine.d-kline.org
+              value: affine.${DOMAIN}
             - name: AFFINE_SERVER_HTTPS
               value: "true"
             - name: AFFINE_SERVER_EXTERNAL_URL
-              value: "https://affine.d-kline.org"
+              value: "https://affine.${DOMAIN}"
           volumeMounts:
             - name: storage
               mountPath: /root/.affine/storage

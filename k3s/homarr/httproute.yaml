@@ -8,7 +8,7 @@ spec:
     - name: cilium-gateway
       namespace: gateway
   hostnames:
-    - "homarr.d-kline.org"
+    - "homarr.${DOMAIN}"
   rules:
     - backendRefs:
         - name: homarr

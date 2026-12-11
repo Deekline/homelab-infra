@@ -28,6 +28,10 @@ spec:
   timeout: 3m
   dependsOn:
     - name: cilium-values
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-vars
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease

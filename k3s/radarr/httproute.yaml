@@ -8,7 +8,7 @@ spec:
     - name: cilium-gateway
       namespace: gateway
   hostnames:
-    - "radarr.d-kline.org"
+    - "radarr.${DOMAIN}"
   rules:
     - backendRefs:
         - name: radarr

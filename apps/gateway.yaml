@@ -15,3 +15,7 @@ spec:
   dependsOn:
     - name: crds
     - name: cilium-values
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-vars

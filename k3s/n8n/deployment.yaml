@@ -54,13 +54,13 @@ spec:
                   name: n8n-encryption-key
                   key: encryption-key
             - name: N8N_HOST
-              value: n8n.d-kline.org
+              value: n8n.${DOMAIN}
             - name: N8N_PROTOCOL
               value: https
             - name: N8N_PORT
               value: "5678"
             - name: WEBHOOK_URL
-              value: https://n8n.d-kline.org/
+              value: https://n8n.${DOMAIN}/
             - name: GENERIC_TIMEZONE
               value: Europe/Warsaw
             - name: N8N_DIAGNOSTICS_ENABLED

@@ -8,7 +8,7 @@ spec:
     - name: cilium-gateway
       namespace: gateway
   hostnames:
-    - "budget.d-kline.org"
+    - "budget.${DOMAIN}"
   rules:
     - backendRefs:
         - name: actual-budget

@@ -8,7 +8,7 @@ spec:
     - name: cilium-gateway
       namespace: gateway
   hostnames:
-    - "calibre-web.d-kline.org"
+    - "calibre-web.${DOMAIN}"
   rules:
     - backendRefs:
         - name: calibre-web
