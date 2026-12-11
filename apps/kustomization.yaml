@@ -45,3 +45,4 @@ resources:
   - descheduler-job.yaml
   - external-secrets.yaml
   - cluster-vars.yaml
+  - vikunja.yaml
