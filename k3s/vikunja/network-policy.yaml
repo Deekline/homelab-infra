@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: vikunja
+  namespace: vikunja
+spec:
+  endpointSelector:
+    matchLabels:
+      app: vikunja
+  ingress:
+    - fromEntities:
+        - ingress
+      toPorts:
+        - ports:
+            - port: "3456"
+              protocol: TCP
