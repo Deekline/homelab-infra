@@ -74,6 +74,7 @@ access_control:
         - 'jellyfin.{{ mustEnv "DOMAIN" }}'
         - 'n8n.{{ mustEnv "DOMAIN" }}'
         - 'paperless.{{ mustEnv "DOMAIN" }}'
+        - 'vikunja.{{ mustEnv "DOMAIN" }}'
       networks:
         - internal
       policy: bypass
