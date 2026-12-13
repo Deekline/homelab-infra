@@ -4,3 +4,6 @@ external_secrets:
   PVE_TOKEN_VALUE: kv:secret:docker/metrics/pve-exporter:token_value
   OPNSENSE_EXPORTER_OPS_API_KEY: kv:secret:docker/metrics/opnsense-exporter:api_key
   OPNSENSE_EXPORTER_OPS_API_SECRET: kv:secret:docker/metrics/opnsense-exporter:api_secret
+  PVE_IP: kv:secret:docker/cluster-vars:PVE_IP
+  EDGE_IP: kv:secret:docker/cluster-vars:EDGE_IP
+  OPNSENSE_IP: kv:secret:docker/cluster-vars:OPNSENSE_IP
