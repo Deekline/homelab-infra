@@ -1,3 +1,15 @@
 external_secrets:
   CF_DNS_API_TOKEN: kv:secret:docker/edge/traefik:cf_dns_api_token
   BOUNCER_KEY_traefik: kv:secret:docker/edge/crowdsec:bouncer_key_traefik
+  DOMAIN: kv:secret:docker/cluster-vars:DOMAIN
+  GATEWAY_IP: kv:secret:docker/cluster-vars:GATEWAY_IP
+  PVE_IP: kv:secret:docker/cluster-vars:PVE_IP
+  PX1_IP: kv:secret:docker/cluster-vars:PX1_IP
+  PX2_IP: kv:secret:docker/cluster-vars:PX2_IP
+  NAS_IP: kv:secret:docker/cluster-vars:NAS_IP
+  PIHOLE_IP: kv:secret:docker/cluster-vars:PIHOLE_IP
+  HA_IP: kv:secret:docker/cluster-vars:HA_IP
+  MGMT_SOURCES: kv:secret:docker/cluster-vars:MGMT_SOURCES
+  OBSERVABILITY_IP: kv:secret:docker/cluster-vars:OBSERVABILITY_IP
+  OPENBAO_IP: kv:secret:docker/cluster-vars:OPENBAO_IP
+  PDM_IP: kv:secret:docker/cluster-vars:PDM_IP

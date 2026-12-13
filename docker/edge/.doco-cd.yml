@@ -1,2 +1,0 @@
-external_secrets_paths:
-  - kv:secret:docker/cluster-vars
