@@ -18,8 +18,12 @@ services:
     configs:
       - source: telegram-template
         target: /etc/alertmanager/templates/telegram.tmpl
+      - source: alertmanager-config
+        target: /etc/alertmanager/alertmanager.yml
+    secrets:
+      - telegram_bot_token
+      - telegram_chat_id
     volumes:
-      - ./alertmanager.sops.yml:/etc/alertmanager/alertmanager.yml:ro
       - /srv/data/alertmanager:/alertmanager
     ports:
       - "9093:9093"
@@ -68,6 +72,14 @@ services:
 configs:
   telegram-template:
     file: ./telegram.tmpl
+  alertmanager-config:
+    file: ./alertmanager.yml
+
+secrets:
+  telegram_bot_token:
+    environment: TELEGRAM_BOT_TOKEN
+  telegram_chat_id:
+    environment: TELEGRAM_CHAT_ID
 
 networks:
   default:
