@@ -1,6 +1,6 @@
 services:
   chatops-bot:
-    image: ${GITEA_HOST:?}:${GITEA_REGISTRY_PORT:?}/${GITEA_USER:?}/homelab-chatops-bot:latest
+    image: ${GITEA_HOST:?}:${GITEA_REGISTRY_PORT:?}/${GITEA_USER:?}/homelab-chatops-bot:07ad0979
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]
