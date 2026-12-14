@@ -11,6 +11,9 @@ services:
       MCP_SERVER_URL: http://mcp-server:8000/mcp
       MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:?}
       TELEGRAM_ALLOWED_CHAT_IDS: ${TELEGRAM_ALLOWED_CHAT_IDS:?}
+      ANTHROPIC_MODEL: claude-sonnet-5
+      MAX_TOOL_ROUNDS: "8"
+      POLL_TIMEOUT_SECONDS: "30"
     tmpfs:
       - /tmp
 
