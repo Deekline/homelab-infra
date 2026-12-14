@@ -82,65 +82,66 @@ data:
                   - kube-system
                   - flux-system
                   - cert-manager
+                  - gitea-runner
           - name: DefaultEvictor
             args:
               nodeFit: true
               evictLocalStoragePods: false
               evictDaemonSetPods: false
               evictSystemCriticalPods: false
-              ignorePvcPods: true
+              ignorePvcPods: false
         plugins:
           balance:
             enabled:
               - "LowNodeUtilization"
 ---
 apiVersion: batch/v1
-kind: Job
+kind: CronJob
 metadata:
-  name: descheduler-once
+  name: descheduler
   namespace: descheduler-job
 spec:
-  backoffLimit: 0
-  activeDeadlineSeconds: 1800
-  ttlSecondsAfterFinished: 86400
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/name: descheduler-job
+  # Never fires on its own — suspended so this only exists as a job
+  # template. wake-workers.sh triggers a one-off run via
+  # `kubectl create job --from=cronjob/descheduler` once the cluster is
+  # confirmed healthy after a wake cycle. schedule is required by the API
+  # but irrelevant while suspended.
+  schedule: "0 0 1 1 *"
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
     spec:
-      serviceAccountName: descheduler-job
-      restartPolicy: Never
-      initContainers:
-        - name: delay
-          image: docker.io/library/busybox:1.38@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
-          command: ["sleep", "900"]
-          securityContext:
-            allowPrivilegeEscalation: false
-          resources:
-            requests:
-              cpu: 5m
-              memory: 16Mi
-            limits:
-              memory: 32Mi
-      containers:
-        - name: descheduler
-          image: registry.k8s.io/descheduler/descheduler:v0.37.0
-          command: ["/bin/descheduler"]
-          args:
-            - "--policy-config-file=/policy/policy.yaml"
-            - "--v=2"
-          volumeMounts:
+      backoffLimit: 0
+      activeDeadlineSeconds: 900
+      ttlSecondsAfterFinished: 3600
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: descheduler-job
+        spec:
+          serviceAccountName: descheduler-job
+          restartPolicy: Never
+          containers:
+            - name: descheduler
+              image: registry.k8s.io/descheduler/descheduler:v0.37.0
+              command: ["/bin/descheduler"]
+              args:
+                - "--policy-config-file=/policy/policy.yaml"
+                - "--v=2"
+              volumeMounts:
+                - name: policy
+                  mountPath: /policy
+              securityContext:
+                allowPrivilegeEscalation: false
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+          volumes:
             - name: policy
-              mountPath: /policy
-          securityContext:
-            allowPrivilegeEscalation: false
-          resources:
-            requests:
-              cpu: 10m
-              memory: 64Mi
-            limits:
-              memory: 256Mi
-      volumes:
-        - name: policy
-          configMap:
-            name: descheduler-job-policy
+              configMap:
+                name: descheduler-job-policy
