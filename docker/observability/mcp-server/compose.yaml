@@ -39,8 +39,12 @@ services:
     security_opt: ["no-new-privileges:true"]
     environment:
       MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:?}
-      MCP_KUBECONFIG_B64: ${MCP_KUBECONFIG_B64:?}
+      MCP_KUBECONFIG_PATH: /run/configs/kubeconfig
       REPO_BASE_DIR: /repos
+    configs:
+      - source: kubeconfig
+        target: /run/configs/kubeconfig
+        mode: 0400
     volumes:
       - /srv/data/mcp-server/repos:/repos:ro
     tmpfs:
@@ -51,6 +55,8 @@ services:
 configs:
   sync-script:
     file: ./sync.sh
+  kubeconfig:
+    content: ${MCP_KUBECONFIG_YAML:?}
 
 networks:
   default:
