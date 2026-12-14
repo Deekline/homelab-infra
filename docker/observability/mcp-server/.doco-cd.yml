@@ -1,7 +1,6 @@
 external_secrets:
   DEPLOY_KEY_B64: kv:secret:docker/mcp-server/repo-sync:deploy_key_b64
   MCP_BEARER_TOKEN: kv:secret:docker/mcp-server/server:bearer_token
-  MCP_KUBECONFIG_YAML: kv:secret:docker/mcp-server/server:kubeconfig_yaml
   GITEA_HOST: kv:secret:docker/cluster-vars:GITEA_HOST
   GITEA_SSH_PORT: kv:secret:docker/cluster-vars:GITEA_SSH_PORT
   GITEA_USER: kv:secret:docker/cluster-vars:GITEA_USER
