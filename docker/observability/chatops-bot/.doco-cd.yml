@@ -1,0 +1,8 @@
+external_secrets:
+  TELEGRAM_BOT_TOKEN: kv:secret:docker/chatops-bot/bot:telegram_bot_token
+  ANTHROPIC_API_KEY: kv:secret:docker/chatops-bot/bot:anthropic_api_key
+  TELEGRAM_ALLOWED_CHAT_IDS: kv:secret:docker/chatops-bot/bot:telegram_allowed_chat_ids
+  MCP_BEARER_TOKEN: kv:secret:docker/mcp-server/server:bearer_token
+  GITEA_HOST: kv:secret:docker/cluster-vars:GITEA_HOST
+  GITEA_REGISTRY_PORT: kv:secret:docker/cluster-vars:GITEA_REGISTRY_PORT
+  GITEA_USER: kv:secret:docker/cluster-vars:GITEA_USER

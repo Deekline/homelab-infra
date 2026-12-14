@@ -1,0 +1,20 @@
+services:
+  chatops-bot:
+    image: ${GITEA_HOST:?}:${GITEA_REGISTRY_PORT:?}/${GITEA_USER:?}/homelab-chatops-bot:latest
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?}
+      MCP_SERVER_URL: http://mcp-server:8000/mcp
+      MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:?}
+      TELEGRAM_ALLOWED_CHAT_IDS: ${TELEGRAM_ALLOWED_CHAT_IDS:?}
+    tmpfs:
+      - /tmp
+
+networks:
+  default:
+    name: observability
+    external: true
