@@ -29,7 +29,7 @@ services:
       - /srv/data/mcp-server/sync-home:/home/sync
 
   mcp-server:
-    image: ${GITEA_HOST:?}:${GITEA_REGISTRY_PORT:?}/${GITEA_USER:?}/homelab-ai-copilot:94831388
+    image: ${GITEA_HOST:?}:${GITEA_REGISTRY_PORT:?}/${GITEA_USER:?}/homelab-ai-copilot:ab4de8f1
     restart: unless-stopped
     depends_on:
       repo-sync:
