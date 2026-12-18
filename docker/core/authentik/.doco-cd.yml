@@ -1,0 +1,3 @@
+external_secrets:
+  AUTHENTIK_SECRET_KEY: kv:secret:docker/authentik/server:secret_key
+  PG_PASS: kv:secret:docker/authentik/postgres:password

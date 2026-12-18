@@ -1,0 +1,16 @@
+version: 1
+metadata:
+  name: homelab-groups
+entries:
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: homelab-admins
+    attrs:
+      name: homelab-admins
+  - model: authentik_core.group
+    state: present
+    identifiers:
+      name: homelab-users
+    attrs:
+      name: homelab-users
