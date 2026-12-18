@@ -56,6 +56,13 @@ http:
       service: grafana
       tls: {}
 
+    authentik:
+      rule: 'Host(`authentik.{{ env "DOMAIN" }}`)'
+      entryPoints: [websecure]
+      middlewares: [crowdsec, local-only]
+      service: authentik
+      tls: {}
+
     metrics:
       rule: 'Host(`metrics.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
@@ -150,6 +157,11 @@ http:
       loadBalancer:
         servers:
           - url: 'http://{{ env "OBSERVABILITY_IP" }}:3000'
+
+    authentik:
+      loadBalancer:
+        servers:
+          - url: 'http://{{ env "CORE_IP" }}:9000'
 
     metrics:
       loadBalancer:
