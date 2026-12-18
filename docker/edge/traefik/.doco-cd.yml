@@ -11,4 +11,5 @@ external_secrets:
   HA_IP: kv:secret:docker/cluster-vars:HA_IP
   MGMT_SOURCES: kv:secret:docker/cluster-vars:MGMT_SOURCES
   OBSERVABILITY_IP: kv:secret:docker/cluster-vars:OBSERVABILITY_IP
+  CORE_IP: kv:secret:docker/cluster-vars:CORE_IP
   OPENBAO_IP: kv:secret:docker/cluster-vars:OPENBAO_IP
