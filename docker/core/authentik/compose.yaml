@@ -71,6 +71,8 @@ services:
       AUTHENTIK_EMAIL__USERNAME: ${SMTP_USERNAME:?}
       AUTHENTIK_EMAIL__PASSWORD: ${SMTP_PASSWORD:?}
       AUTHENTIK_EMAIL__FROM: authentik <${SMTP_USERNAME:?}>
+      DOMAIN: ${DOMAIN:?}
+      GRAFANA_OIDC_CLIENT_SECRET: ${GRAFANA_OIDC_CLIENT_SECRET:?}
     shm_size: 512mb
     volumes:
       - /srv/data/authentik/data:/data
