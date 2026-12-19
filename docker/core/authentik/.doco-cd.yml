@@ -3,3 +3,5 @@ external_secrets:
   PG_PASS: kv:secret:docker/authentik/postgres:password
   SMTP_USERNAME: kv:secret:docker/edge/authelia:smtp_username
   SMTP_PASSWORD: kv:secret:docker/edge/authelia:notifier_smtp_password
+  DOMAIN: kv:secret:docker/cluster-vars:DOMAIN
+  GRAFANA_OIDC_CLIENT_SECRET: kv:secret:docker/grafana/oidc:client_secret
