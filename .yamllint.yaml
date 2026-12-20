@@ -1,8 +1,7 @@
 extends: relaxed
 
 # Go-template control-flow syntax ({{- range ... }}/{{- end }}) inside an
-# otherwise-YAML file for Traefik's/Authelia's own template rendering —
+# otherwise-YAML file for Traefik's own template rendering —
 # not parseable as plain YAML by a generic linter, not a real error.
 ignore: |
-  docker/edge/authelia/configuration.yml
   docker/edge/traefik/external-services.yaml

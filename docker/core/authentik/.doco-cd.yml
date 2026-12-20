@@ -1,8 +1,8 @@
 external_secrets:
   AUTHENTIK_SECRET_KEY: kv:secret:docker/authentik/server:secret_key
   PG_PASS: kv:secret:docker/authentik/postgres:password
-  SMTP_USERNAME: kv:secret:docker/edge/authelia:smtp_username
-  SMTP_PASSWORD: kv:secret:docker/edge/authelia:notifier_smtp_password
+  SMTP_USERNAME: kv:secret:docker/authentik/smtp:username
+  SMTP_PASSWORD: kv:secret:docker/authentik/smtp:password
   DOMAIN: kv:secret:docker/cluster-vars:DOMAIN
   GRAFANA_OIDC_CLIENT_SECRET: kv:secret:docker/grafana/oidc:client_secret
   PROXMOX_OIDC_CLIENT_SECRET: kv:secret:docker/proxmox/oidc:client_secret
