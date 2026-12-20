@@ -28,13 +28,6 @@ http:
       service: gateway
       tls: {}
 
-    auth:
-      rule: 'Host(`auth.{{ env "DOMAIN" }}`)'
-      entryPoints: [websecure]
-      middlewares: [crowdsec]
-      service: authelia
-      tls: {}
-
     authentik-outpost:
       rule: PathPrefix(`/outpost.goauthentik.io/`)
       priority: 1000
@@ -55,16 +48,6 @@ http:
           updateIntervalSeconds: 15
           defaultDecisionSeconds: 60
           httpTimeoutSeconds: 10
-
-    authelia:
-      forwardAuth:
-        address: http://authelia:9091/api/authz/forward-auth
-        trustForwardHeader: false
-        authResponseHeaders:
-          - Remote-User
-          - Remote-Groups
-          - Remote-Name
-          - Remote-Email
 
     authentik:
       forwardAuth:
@@ -102,11 +85,6 @@ http:
         serversTransport: gateway
         servers:
           - url: 'https://{{ env "GATEWAY_IP" }}'
-
-    authelia:
-      loadBalancer:
-        servers:
-          - url: http://authelia:9091
 
   serversTransports:
     gateway:

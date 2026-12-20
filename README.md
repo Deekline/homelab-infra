@@ -11,7 +11,7 @@ Kubernetes infrastructure for a self-hosted homelab running on a 3-node cluster 
 | Traefik v3 | Ingress + TLS termination |
 | cert-manager | Wildcard TLS via Cloudflare DNS-01 |
 | Flux CD | GitOps — all changes via Git push |
-| Authelia | Forward-auth SSO (replaced Authentik, kept decommissioned in `apps/authentik.yaml.disabled`) |
+| Authentik | SSO on the `core` Docker host: OIDC for apps, forward auth for Traefik (replaced Authelia) |
 | CloudNativePG | PostgreSQL operator (one cluster per app) |
 | Dragonfly | Redis-compatible cache |
 | VictoriaMetrics stack | Metrics, Grafana dashboards, alerting (replaced Prometheus + Grafana) |
