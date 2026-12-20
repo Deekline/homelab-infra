@@ -4,13 +4,29 @@ http:
       rule: PathPrefix(`/`)
       priority: 1
       entryPoints: [websecure]
-      middlewares: [crowdsec, authelia, security-headers]
+      middlewares: [crowdsec, local-only, authentik, security-headers]
       service: gateway
       tls:
         certResolver: cloudflare
         domains:
           - main: '{{ env "DOMAIN" }}'
             sans: ['*.{{ env "DOMAIN" }}']
+
+    cluster-own-login:
+      rule: >-
+        Host(`affine.{{ env "DOMAIN" }}`) ||
+        Host(`immich.{{ env "DOMAIN" }}`) ||
+        Host(`jellyfin.{{ env "DOMAIN" }}`) ||
+        Host(`n8n.{{ env "DOMAIN" }}`) ||
+        Host(`paperless.{{ env "DOMAIN" }}`) ||
+        Host(`vikunja.{{ env "DOMAIN" }}`) ||
+        (Host(`calibre-web.{{ env "DOMAIN" }}`) && PathPrefix(`/opds`)) ||
+        (Host(`apprise.{{ env "DOMAIN" }}`) && PathPrefix(`/notify`))
+      priority: 100
+      entryPoints: [websecure]
+      middlewares: [crowdsec, local-only, security-headers]
+      service: gateway
+      tls: {}
 
     auth:
       rule: 'Host(`auth.{{ env "DOMAIN" }}`)'
