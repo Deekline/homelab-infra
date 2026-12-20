@@ -87,7 +87,7 @@ http:
     vmalert:
       rule: 'Host(`vmalert.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: vmalert
       tls: {}
 
