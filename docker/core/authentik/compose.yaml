@@ -73,6 +73,7 @@ services:
       AUTHENTIK_EMAIL__FROM: authentik <${SMTP_USERNAME:?}>
       DOMAIN: ${DOMAIN:?}
       GRAFANA_OIDC_CLIENT_SECRET: ${GRAFANA_OIDC_CLIENT_SECRET:?}
+      PROXMOX_OIDC_CLIENT_SECRET: ${PROXMOX_OIDC_CLIENT_SECRET:?}
     shm_size: 512mb
     volumes:
       - /srv/data/authentik/data:/data
