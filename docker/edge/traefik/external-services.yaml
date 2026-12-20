@@ -66,21 +66,21 @@ http:
     metrics:
       rule: 'Host(`metrics.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: metrics
       tls: {}
 
     logs:
       rule: 'Host(`logs.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: logs
       tls: {}
 
     alerts:
       rule: 'Host(`alerts.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: alerts
       tls: {}
 
@@ -94,21 +94,21 @@ http:
     openbao:
       rule: 'Host(`openbao.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: openbao
       tls: {}
 
     traefik-dashboard:
       rule: 'Host(`traefik.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: api@internal
       tls: {}
 
     hubble:
       rule: 'Host(`hubble.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
-      middlewares: [crowdsec, mgmt-only, authelia]
+      middlewares: [crowdsec, mgmt-only, authentik]
       service: gateway
       tls: {}
 
