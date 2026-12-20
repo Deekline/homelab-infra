@@ -1,0 +1,31 @@
+version: 1
+metadata:
+  name: homelab-proxy-outpost
+entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: homelab-proxy-admin-pages
+      required: true
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: homelab-proxy-cluster-apps
+      required: true
+  - model: authentik_outposts.outpost
+    identifiers:
+      managed: goauthentik.io/outposts/embedded
+    attrs:
+      name: authentik Embedded Outpost
+      type: proxy
+      config:
+        authentik_host: !Format ["https://authentik.%s", !Env DOMAIN]
+      providers:
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-metrics]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-logs]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-alerts]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-vmalert]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-traefik]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-hubble]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-openbao]]
+        - !Find [authentik_providers_proxy.proxyprovider, [name, proxy-cluster]]

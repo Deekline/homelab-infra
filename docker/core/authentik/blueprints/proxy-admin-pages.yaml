@@ -1,0 +1,205 @@
+version: 1
+metadata:
+  name: homelab-proxy-admin-pages
+entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: homelab-groups
+      required: true
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-metrics
+    identifiers:
+      name: proxy-metrics
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://metrics.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-metrics
+    identifiers:
+      slug: proxy-metrics
+    attrs:
+      name: VictoriaMetrics
+      provider: !KeyOf provider-metrics
+      meta_launch_url: !Format ["https://metrics.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-metrics
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-logs
+    identifiers:
+      name: proxy-logs
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://logs.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-logs
+    identifiers:
+      slug: proxy-logs
+    attrs:
+      name: VictoriaLogs
+      provider: !KeyOf provider-logs
+      meta_launch_url: !Format ["https://logs.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-logs
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-alerts
+    identifiers:
+      name: proxy-alerts
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://alerts.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-alerts
+    identifiers:
+      slug: proxy-alerts
+    attrs:
+      name: Alertmanager
+      provider: !KeyOf provider-alerts
+      meta_launch_url: !Format ["https://alerts.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-alerts
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-vmalert
+    identifiers:
+      name: proxy-vmalert
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://vmalert.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-vmalert
+    identifiers:
+      slug: proxy-vmalert
+    attrs:
+      name: vmalert
+      provider: !KeyOf provider-vmalert
+      meta_launch_url: !Format ["https://vmalert.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-vmalert
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-traefik
+    identifiers:
+      name: proxy-traefik
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://traefik.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-traefik
+    identifiers:
+      slug: proxy-traefik
+    attrs:
+      name: Traefik dashboard
+      provider: !KeyOf provider-traefik
+      meta_launch_url: !Format ["https://traefik.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-traefik
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-hubble
+    identifiers:
+      name: proxy-hubble
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://hubble.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-hubble
+    identifiers:
+      slug: proxy-hubble
+    attrs:
+      name: Hubble
+      provider: !KeyOf provider-hubble
+      meta_launch_url: !Format ["https://hubble.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-hubble
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
+  - model: authentik_providers_proxy.proxyprovider
+    id: provider-openbao
+    identifiers:
+      name: proxy-openbao
+    attrs:
+      mode: forward_single
+      external_host: !Format ["https://openbao.%s", !Env DOMAIN]
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      access_token_validity: hours=24
+  - model: authentik_core.application
+    id: app-openbao
+    identifiers:
+      slug: proxy-openbao
+    attrs:
+      name: OpenBao
+      provider: !KeyOf provider-openbao
+      meta_launch_url: !Format ["https://openbao.%s", !Env DOMAIN]
+      policy_engine_mode: any
+  - model: authentik_policies.policybinding
+    identifiers:
+      target: !KeyOf app-openbao
+      group: !Find [authentik_core.group, [name, homelab-admins]]
+      order: 0
+    attrs:
+      enabled: true
+      negate: false
+      timeout: 30
