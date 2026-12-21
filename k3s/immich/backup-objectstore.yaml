@@ -19,3 +19,7 @@ spec:
     wal:
       compression: gzip
   retentionPolicy: 14d
+  instanceSidecarConfiguration:
+    env:
+      - name: AWS_DEFAULT_REGION
+        value: garage
