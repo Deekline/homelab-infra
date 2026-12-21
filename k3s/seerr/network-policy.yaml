@@ -8,14 +8,6 @@ spec:
     matchLabels:
       app: seerr
   ingress:
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: homarr
-            app.kubernetes.io/name: homarr
-      toPorts:
-        - ports:
-            - port: "5055"
-              protocol: TCP
     - fromEntities:
         - ingress
       toPorts:
