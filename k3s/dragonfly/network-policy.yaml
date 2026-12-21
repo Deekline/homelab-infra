@@ -10,14 +10,6 @@ spec:
   ingress:
     - fromEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: affine
-            app: affine
-      toPorts:
-        - ports:
-            - port: "6379"
-              protocol: TCP
-    - fromEndpoints:
-        - matchLabels:
             io.kubernetes.pod.namespace: immich
             app: immich-server
       toPorts:
