@@ -45,6 +45,7 @@ services:
       AUTHENTIK_EMAIL__FROM: authentik <${SMTP_USERNAME:?}>
     ports:
       - "9000:9000"
+      - "9300:9300"
     shm_size: 512mb
     volumes:
       - /srv/data/authentik/data:/data
