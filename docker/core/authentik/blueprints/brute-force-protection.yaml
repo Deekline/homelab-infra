@@ -1,0 +1,40 @@
+version: 1
+metadata:
+  name: homelab-brute-force-protection
+entries:
+  - model: authentik_policies_reputation.reputationpolicy
+    id: reputation-policy
+    state: present
+    identifiers:
+      name: homelab-reputation-low
+    attrs:
+      check_ip: true
+      check_username: true
+      threshold: -5
+
+  - model: authentik_stages_deny.denystage
+    id: reputation-deny-stage
+    state: present
+    identifiers:
+      name: homelab-reputation-deny
+    attrs:
+      deny_message: Too many failed logins. Try again later.
+
+  - model: authentik_flows.flowstagebinding
+    id: reputation-deny-binding
+    state: present
+    identifiers:
+      target: !Find [authentik_flows.flow, [slug, default-authentication-flow]]
+      stage: !KeyOf reputation-deny-stage
+    attrs:
+      order: 15
+      evaluate_on_plan: false
+      re_evaluate_policies: true
+
+  - model: authentik_policies.policybinding
+    state: present
+    identifiers:
+      target: !KeyOf reputation-deny-binding
+      policy: !KeyOf reputation-policy
+    attrs:
+      order: 0
