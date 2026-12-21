@@ -1,0 +1,12 @@
+groups:
+- name: authentik
+  rules:
+  - alert: AuthentikOutpostDisconnected
+    annotations:
+      description: 'Authentik outpost {{ $labels.outpost_name }} has been disconnected for 5 minutes. Forward auth on the edge fails, so protected sites return errors.'
+      summary: 'Authentik outpost disconnected: {{ $labels.outpost_name }}'
+    expr: |
+      max by (outpost_name) (authentik_outpost_connection{job="authentik"}) < 1
+    for: 5m
+    labels:
+      severity: critical
