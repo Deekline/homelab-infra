@@ -2,6 +2,18 @@ version: 1
 metadata:
   name: homelab-brute-force-protection
 entries:
+  - model: authentik_stages_password.passwordstage
+    state: present
+    identifiers:
+      name: default-authentication-password
+    attrs:
+      backends:
+        - authentik.core.auth.InbuiltBackend
+        - authentik.sources.kerberos.auth.KerberosBackend
+        - authentik.sources.ldap.auth.LDAPBackend
+        - authentik.core.auth.TokenBackend
+      failed_attempts_before_cancel: 1
+
   - model: authentik_policies_reputation.reputationpolicy
     id: reputation-policy
     state: present
