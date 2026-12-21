@@ -1,12 +1,12 @@
 groups:
 - name: authentik-logs
   type: vlogs
-  interval: 5m
+  interval: 1m
   rules:
   - alert: AuthentikLoginFailures
     annotations:
       description: '{{ $value }} failed Authentik logins in the last 5 minutes (threshold: 5).'
       summary: Repeated failed Authentik logins
-    expr: 'host:core service:~"authentik-(server|worker)-1" "login_failed" | unpack_json fields (action) | filter action:=login_failed | stats count() as failed | filter failed:>5'
+    expr: '_time:5m host:core service:~"authentik-(server|worker)-1" "login_failed" | unpack_json fields (action) | filter action:=login_failed | stats count() as failed | filter failed:>5'
     labels:
       severity: warning
