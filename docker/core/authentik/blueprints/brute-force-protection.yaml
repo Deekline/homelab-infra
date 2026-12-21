@@ -12,7 +12,7 @@ entries:
         - authentik.sources.kerberos.auth.KerberosBackend
         - authentik.sources.ldap.auth.LDAPBackend
         - authentik.core.auth.TokenBackend
-      failed_attempts_before_cancel: 1
+      failed_attempts_before_cancel: 0
 
   - model: authentik_policies_reputation.reputationpolicy
     id: reputation-policy
@@ -21,7 +21,7 @@ entries:
       name: homelab-reputation-low
     attrs:
       check_ip: true
-      check_username: true
+      check_username: false
       threshold: -5
 
   - model: authentik_stages_deny.denystage
