@@ -14,7 +14,6 @@ http:
 
     cluster-own-login:
       rule: >-
-        Host(`affine.{{ env "DOMAIN" }}`) ||
         Host(`immich.{{ env "DOMAIN" }}`) ||
         Host(`jellyfin.{{ env "DOMAIN" }}`) ||
         Host(`n8n.{{ env "DOMAIN" }}`) ||
