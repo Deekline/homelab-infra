@@ -17,14 +17,6 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: homarr
-            app.kubernetes.io/name: homarr
-      toPorts:
-        - ports:
-            - port: "8080"
-              protocol: TCP
     - fromEntities:
         - ingress
       toPorts:
