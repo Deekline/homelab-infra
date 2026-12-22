@@ -6,3 +6,4 @@ external_secrets:
   DOMAIN: kv:secret:docker/cluster-vars:DOMAIN
   GRAFANA_OIDC_CLIENT_SECRET: kv:secret:docker/grafana/oidc:client_secret
   PROXMOX_OIDC_CLIENT_SECRET: kv:secret:docker/proxmox/oidc:client_secret
+  SPARKYFITNESS_OIDC_CLIENT_SECRET: kv:secret:docker/sparkyfitness/oidc:client_secret
