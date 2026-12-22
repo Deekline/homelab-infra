@@ -18,6 +18,34 @@ services:
     logging:
       driver: journald
 
+  sparkyfitness-backup-init:
+    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    command: ["sh", "-c", "chown 70:70 /backups && chmod 700 /backups"]
+    volumes:
+      - /srv/data/backups/sparkyfitness:/backups
+
+  sparkyfitness-backup:
+    image: prodrigestivill/postgres-backup-local:18-alpine@sha256:74868950916ef6efe03fa1a3f116d3739b89c24b0f03d4da967b56c44276cf83
+    restart: unless-stopped
+    user: "70:70"
+    depends_on:
+      sparkyfitness-backup-init:
+        condition: service_completed_successfully
+      sparkyfitness-db:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: sparkyfitness-db
+      POSTGRES_DB: sparkyfitness_db
+      POSTGRES_USER: sparky
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      SCHEDULE: "@daily"
+      BACKUP_ON_START: "TRUE"
+    volumes:
+      - /srv/data/backups/sparkyfitness:/backups
+    mem_limit: 128m
+    logging:
+      driver: journald
+
   sparkyfitness-server:
     image: codewithcj/sparkyfitness_server:v1.13.2@sha256:4fb4dbf6b10683c838141574bfe01cd64e0793a321a1c0b3c8f2d9c60e2c043c
     restart: unless-stopped
