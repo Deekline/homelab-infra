@@ -22,6 +22,34 @@ services:
       - /srv/data/authentik/postgres:/var/lib/postgresql/data
     mem_limit: 512m
 
+  backup-init:
+    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    command: ["sh", "-c", "chown 70:70 /backups && chmod 700 /backups"]
+    volumes:
+      - /srv/data/backups/authentik:/backups
+
+  backup:
+    image: prodrigestivill/postgres-backup-local:18-alpine@sha256:74868950916ef6efe03fa1a3f116d3739b89c24b0f03d4da967b56c44276cf83
+    restart: unless-stopped
+    user: "70:70"
+    depends_on:
+      backup-init:
+        condition: service_completed_successfully
+      postgresql:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgresql
+      POSTGRES_DB: authentik
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${PG_PASS:?}
+      SCHEDULE: "@daily"
+      BACKUP_ON_START: "TRUE"
+    volumes:
+      - /srv/data/backups/authentik:/backups
+    mem_limit: 128m
+    logging:
+      driver: journald
+
   server:
     image: ghcr.io/goauthentik/server:2026.11.1@sha256:14657b22a2a406c7f33bf4884c6bef5ae69ac328fd9e8df183adccd9b28f1c9d
     command: server
