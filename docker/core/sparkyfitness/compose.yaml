@@ -40,6 +40,12 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:?}
       SCHEDULE: "@daily"
       BACKUP_ON_START: "TRUE"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/ || exit 1"]
+      interval: 5m
+      timeout: 3s
+      start_period: 2m
+      start_interval: 5s
     volumes:
       - /srv/data/backups/sparkyfitness:/backups
     mem_limit: 128m
