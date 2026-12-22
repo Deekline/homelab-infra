@@ -63,6 +63,13 @@ http:
       service: authentik
       tls: {}
 
+    sparkyfitness:
+      rule: 'Host(`fitness.{{ env "DOMAIN" }}`)'
+      entryPoints: [websecure]
+      middlewares: [crowdsec, local-only]
+      service: sparkyfitness
+      tls: {}
+
     metrics:
       rule: 'Host(`metrics.{{ env "DOMAIN" }}`)'
       entryPoints: [websecure]
@@ -162,6 +169,11 @@ http:
       loadBalancer:
         servers:
           - url: 'http://{{ env "CORE_IP" }}:9000'
+
+    sparkyfitness:
+      loadBalancer:
+        servers:
+          - url: 'http://{{ env "CORE_IP" }}:3004'
 
     metrics:
       loadBalancer:
