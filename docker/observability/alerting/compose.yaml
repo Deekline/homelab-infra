@@ -23,6 +23,7 @@ services:
     secrets:
       - telegram_bot_token
       - telegram_chat_id
+      - heartbeat_url
     volumes:
       - /srv/data/alertmanager:/alertmanager
     ports:
@@ -80,6 +81,8 @@ secrets:
     environment: TELEGRAM_BOT_TOKEN
   telegram_chat_id:
     environment: TELEGRAM_CHAT_ID
+  heartbeat_url:
+    environment: HEARTBEAT_URL
 
 networks:
   default:

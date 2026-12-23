@@ -2,3 +2,4 @@ external_secrets:
   DOMAIN: kv:secret:docker/cluster-vars:DOMAIN
   TELEGRAM_BOT_TOKEN: kv:secret:docker/alerting/telegram:bot_token
   TELEGRAM_CHAT_ID: kv:secret:docker/alerting/telegram:chat_id
+  HEARTBEAT_URL: kv:secret:docker/alerting/heartbeat:url
