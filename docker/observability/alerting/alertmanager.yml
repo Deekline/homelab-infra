@@ -11,9 +11,12 @@ route:
     repeat_interval: 12h
     receiver: telegram
     routes:
-        - receiver: "null"
+        - receiver: heartbeat
           matchers:
             - alertname = "Watchdog"
+          group_wait: 0s
+          group_interval: 1m
+          repeat_interval: 1m
         - receiver: "null"
           matchers:
             - alertname = "InfoInhibitor"
@@ -23,6 +26,10 @@ route:
             - recording = "count:up0"
 receivers:
     - name: "null"
+    - name: heartbeat
+      webhook_configs:
+        - url_file: /run/secrets/heartbeat_url
+          send_resolved: false
     - name: telegram
       telegram_configs:
         - bot_token_file: /run/secrets/telegram_bot_token
