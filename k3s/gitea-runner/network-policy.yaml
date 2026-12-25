@@ -1,0 +1,15 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: gitea-runner
+  namespace: gitea-runner
+spec:
+  endpointSelector:
+    matchLabels:
+      app: gitea-runner
+  # The runner polls Gitea. Docker and the job cache are pod-local.
+  # An empty ingress list would leave the Docker API reachable.
+  ingress:
+    - fromEntities:
+        - none
+  # Job destinations vary; keep outbound CI and registry access open.

@@ -1,0 +1,53 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: garage
+  namespace: garage
+spec:
+  endpointSelector:
+    matchLabels:
+      app: garage
+  ingress:
+    # Barman runs with the database or its isolated recovery job.
+    # Keep each cluster name paired with its own namespace.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: immich
+          matchExpressions:
+            - key: cnpg.io/cluster
+              operator: In
+              values: [immich-db, immich-db-restore]
+        - matchLabels:
+            io.kubernetes.pod.namespace: n8n
+          matchExpressions:
+            - key: cnpg.io/cluster
+              operator: In
+              values: [n8n-db, n8n-db-restore]
+        - matchLabels:
+            io.kubernetes.pod.namespace: paperless
+          matchExpressions:
+            - key: cnpg.io/cluster
+              operator: In
+              values: [paperless-db, paperless-db-restore]
+        - matchLabels:
+            io.kubernetes.pod.namespace: vikunja
+          matchExpressions:
+            - key: cnpg.io/cluster
+              operator: In
+              values: [vikunja-db, vikunja-db-restore]
+      toPorts:
+        - ports:
+            - port: "3900"
+              protocol: TCP
+  # Single replica: no RPC peers. The kubelet probes admin locally.
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
