@@ -4,3 +4,4 @@ resources:
   - configmap.yaml
   - deployment.yaml
   - external-secret.yaml
+  - network-policy.yaml
