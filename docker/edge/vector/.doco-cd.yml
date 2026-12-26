@@ -1,2 +1,2 @@
 external_secrets:
-  OBSERVABILITY_IP: kv:secret:docker/cluster-vars:OBSERVABILITY_IP
+  OBSERVABILITY_IP: kv:secret:shared/cluster-vars:OBSERVABILITY_IP
