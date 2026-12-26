@@ -9,7 +9,7 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   nfs:
-    server: 10.0.10.150
+    server: ${NAS_IP}
     path: /mnt/tank_small/calibre-web
 ---
 apiVersion: v1
@@ -37,7 +37,7 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   nfs:
-    server: 10.0.10.150
+    server: ${NAS_IP}
     path: /mnt/tank_small/calibre-web-ingest
 ---
 apiVersion: v1

@@ -9,7 +9,7 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   nfs:
-    server: 10.0.10.150
+    server: ${NAS_IP}
     path: /mnt/tank_small/paperless
 ---
 apiVersion: v1
