@@ -28,5 +28,5 @@ data:
       docker_host: "-"
   daemon.json: |
     {
-      "insecure-registries": ["10.0.10.150:30008"]
+      "insecure-registries": ["${GITEA_HOST}:${GITEA_REGISTRY_PORT}"]
     }
