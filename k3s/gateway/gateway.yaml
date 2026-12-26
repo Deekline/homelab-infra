@@ -12,7 +12,7 @@ spec:
   gatewayClassName: cilium
   infrastructure:
     annotations:
-      kube-vip.io/loadbalancerIPs: "10.0.10.9"
+      kube-vip.io/loadbalancerIPs: "${GATEWAY_IP}"
   listeners:
     - name: https
       protocol: HTTPS
