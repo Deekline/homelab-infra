@@ -4,5 +4,5 @@ external_secrets:
   API_ENCRYPTION_KEY: kv:secret:docker/sparkyfitness/server:api_encryption_key
   BETTER_AUTH_SECRET: kv:secret:docker/sparkyfitness/server:better_auth_secret
   OIDC_CLIENT_SECRET: kv:secret:docker/sparkyfitness/oidc:client_secret
-  DOMAIN: kv:secret:docker/cluster-vars:DOMAIN
-  EDGE_IP: kv:secret:docker/cluster-vars:EDGE_IP
+  DOMAIN: kv:secret:shared/cluster-vars:DOMAIN
+  EDGE_IP: kv:secret:shared/cluster-vars:EDGE_IP
