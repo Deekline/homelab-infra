@@ -1,6 +1,6 @@
 config:
   clients:
-    - url: http://10.0.10.11:9428/insert/loki/api/v1/push
+    - url: http://${OBSERVABILITY_IP}:9428/insert/loki/api/v1/push
 
 resources:
   requests:

@@ -11,3 +11,7 @@ spec:
   path: ./k3s/flux-notifications
   prune: true
   timeout: 3m
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-vars

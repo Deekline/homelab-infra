@@ -12,6 +12,10 @@ spec:
   targetNamespace: flux-system
   prune: true
   timeout: 3m
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-vars
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease

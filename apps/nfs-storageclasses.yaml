@@ -11,5 +11,9 @@ spec:
   path: ./k3s/nfs-storageclasses
   prune: true
   timeout: 3m
+  postBuild:
+    substituteFrom:
+      - kind: Secret
+        name: cluster-vars
   dependsOn:
     - name: nfs-csi-driver-values

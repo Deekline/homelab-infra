@@ -80,7 +80,7 @@ spec:
               act_runner daemon --config /config/config.yaml
           env:
             - name: GITEA_INSTANCE_URL
-              value: "http://10.0.10.150:30008"
+              value: "http://${GITEA_HOST}:${GITEA_REGISTRY_PORT}"
             - name: GITEA_RUNNER_REGISTRATION_TOKEN
               valueFrom:
                 secretKeyRef:

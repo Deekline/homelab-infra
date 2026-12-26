@@ -9,7 +9,7 @@ spec:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   nfs:
-    server: ${NFS_SERVER}
+    server: ${NAS_IP}
     path: /mnt/tank_small/storage-share/Photos
 ---
 apiVersion: v1
