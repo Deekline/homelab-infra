@@ -1,5 +1,5 @@
 kubeProxyReplacement: true
-k8sServiceHost: "${GATEWAY_IP}"
+k8sServiceHost: "10.0.10.9"
 k8sServicePort: 6443
 
 gatewayAPI:
