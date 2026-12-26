@@ -35,3 +35,9 @@ repos:
           fi;
           exit $fail'
         pass_filenames: false
+
+      - id: literal-ips
+        name: Fail on literal private IPs outside the allowlist
+        language: system
+        entry: python3 -I .gitea/scripts/check_literal_ips.py
+        pass_filenames: false
