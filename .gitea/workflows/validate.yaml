@@ -53,6 +53,15 @@ jobs:
             | tar xz gitleaks
           ./gitleaks git . --no-banner --redact
 
+  literal-ips:
+    name: No literal private IPs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fail on literal private IPs outside the allowlist
+        run: python3 .gitea/scripts/check_literal_ips.py
+
   kubeconform:
     name: Validate manifests
     runs-on: ubuntu-latest
@@ -69,12 +78,13 @@ jobs:
           which envsubst >/dev/null || (apt-get update && apt-get install -y gettext-base)
           cp -r k3s k3s-rendered
           export DOMAIN=example.com
-          export NFS_SERVER=0.0.0.0
-          export K3S_API_VIP=0.0.0.0
-          export VM_METRICS_HOST=0.0.0.0
-          export OPENBAO_IP=0.0.0.0
+          export NAS_IP=0.0.0.0
+          export OBSERVABILITY_IP=0.0.0.0
+          export GATEWAY_IP=0.0.0.0
+          export GITEA_HOST=0.0.0.0
+          export GITEA_REGISTRY_PORT=3000
           for f in $(find k3s-rendered -name '*.yaml'); do
-            envsubst '$DOMAIN $NFS_SERVER $K3S_API_VIP $VM_METRICS_HOST $OPENBAO_IP' < "$f" > "$f.tmp"
+            envsubst '$DOMAIN $NAS_IP $OBSERVABILITY_IP $GATEWAY_IP $GITEA_HOST $GITEA_REGISTRY_PORT' < "$f" > "$f.tmp"
             mv "$f.tmp" "$f"
           done
 
@@ -108,7 +118,7 @@ jobs:
   notify-failure:
     name: Notify failure
     runs-on: ubuntu-latest
-    needs: [sops-check, gitleaks, kubeconform, trivy]
+    needs: [sops-check, gitleaks, literal-ips, kubeconform, trivy]
     if: failure()
     steps:
       - name: Send Apprise notification
@@ -121,7 +131,7 @@ jobs:
   promote:
     name: Promote to deploy
     runs-on: ubuntu-latest
-    needs: [sops-check, gitleaks, kubeconform, trivy]
+    needs: [sops-check, gitleaks, literal-ips, kubeconform, trivy]
     if: github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4
