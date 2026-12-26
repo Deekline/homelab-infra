@@ -15,7 +15,7 @@ jobs:
       - name: Fetch PR diff
         run: |
           curl -sf -H "Authorization: token ${{ secrets.RENOVATE_TOKEN }}" \
-            "http://10.0.10.150:30008/api/v1/repos/deekline/homelab-infra/pulls/${{ github.event.pull_request.number }}.diff" \
+            "${{ gitea.server_url }}/api/v1/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}.diff" \
             -o pr.diff
           head -c 100000 pr.diff > pr.diff.truncated
 
@@ -43,5 +43,5 @@ jobs:
         run: |
           curl -s -X POST "${{ secrets.APPRISE_URL }}" \
             -F "title=Renovate PR ready for review — homelab-infra" \
-            -F "body=PR #${{ github.event.pull_request.number }}: ${{ github.event.pull_request.title }}"$'\n'"http://10.0.10.150:30008/deekline/homelab-infra/pulls/${{ github.event.pull_request.number }}" \
+            -F "body=PR #${{ github.event.pull_request.number }}: ${{ github.event.pull_request.title }}"$'\n'"${{ gitea.server_url }}/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}" \
             -F "type=info"

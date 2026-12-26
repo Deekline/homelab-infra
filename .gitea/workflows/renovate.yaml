@@ -16,10 +16,10 @@ jobs:
         run: renovate
         env:
           RENOVATE_PLATFORM: gitea
-          RENOVATE_ENDPOINT: http://10.0.10.150:30008/api/v1/
+          RENOVATE_ENDPOINT: ${{ gitea.server_url }}/api/v1/
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_REPOSITORIES: deekline/homelab-infra
           RENOVATE_BASE_BRANCHES: master
-          RENOVATE_GIT_AUTHOR: "renovate-bot <renovate-bot@d-kline.org>"
+          RENOVATE_GIT_AUTHOR: "renovate-bot <renovate-bot@noreply.localhost>"
           RENOVATE_BINARY_SOURCE: install
           DOCKER_HOST: ""

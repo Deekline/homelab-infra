@@ -7,11 +7,12 @@ with open("review.md") as f:
 
 payload = json.dumps({"body": body}).encode()
 
-repo = "deekline/homelab-infra"
+repo = os.environ["GITHUB_REPOSITORY"]
+server_url = os.environ["GITHUB_SERVER_URL"]
 pr_number = os.environ["PR_NUMBER"]
 
 req = urllib.request.Request(
-    f"http://10.0.10.150:30008/api/v1/repos/{repo}/issues/{pr_number}/comments",
+    f"{server_url}/api/v1/repos/{repo}/issues/{pr_number}/comments",
     data=payload,
     headers={
         "Authorization": f"token {os.environ['RENOVATE_TOKEN']}",

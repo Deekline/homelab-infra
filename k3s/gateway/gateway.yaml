@@ -22,7 +22,7 @@ spec:
         mode: Terminate
         certificateRefs:
           - kind: Secret
-            name: d-kline-org-tls
+            name: wildcard-tls
       allowedRoutes:
         namespaces:
           from: Selector

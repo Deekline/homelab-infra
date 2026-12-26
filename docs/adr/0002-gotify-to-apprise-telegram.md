@@ -17,7 +17,7 @@ Gotify was the previous self-hosted push notification target for this cluster: a
 - **CrowdSec**, via its `http_gotify` notification plugin.
 - The Gitea Actions CI pipeline (`notify-failure` job), via a hand-written `curl` step.
 
-Gotify's ingress (`gotify.d-kline.org`) was only reachable through the Traefik middleware — i.e. only from inside the home network or over Tailscale. That meant push notifications were invisible unless the phone was actively connected to the tailnet, and required maintaining a dedicated Gotify client app rather than something already installed and used daily.
+Gotify's ingress (`gotify.<domain>`) was only reachable through the Traefik middleware — i.e. only from inside the home network or over Tailscale. That meant push notifications were invisible unless the phone was actively connected to the tailnet, and required maintaining a dedicated Gotify client app rather than something already installed and used daily.
 
 ## Decision
 
