@@ -109,10 +109,23 @@ spec:
               mountPath: /app/vikunja/files
             - name: tmp
               mountPath: /tmp
+            - name: config
+              mountPath: /etc/vikunja
+              readOnly: true
+            - name: oidc
+              mountPath: /etc/vikunja-oidc
+              readOnly: true
       volumes:
         - name: files
           persistentVolumeClaim:
             claimName: vikunja-files
+        - name: config
+          configMap:
+            name: vikunja-config
+        - name: oidc
+          secret:
+            secretName: vikunja-oidc
+            defaultMode: 0440
         - name: tmp
           emptyDir:
             medium: Memory
