@@ -61,6 +61,15 @@ spec:
                   key: secret-key
             - name: PAPERLESS_URL
               value: https://paperless.${DOMAIN}
+            - name: PAPERLESS_APPS
+              value: allauth.socialaccount.providers.openid_connect
+            - name: PAPERLESS_SOCIALACCOUNT_PROVIDERS
+              valueFrom:
+                secretKeyRef:
+                  name: paperless-oidc
+                  key: providers
+            - name: PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS
+              value: "false"
             - name: PAPERLESS_ALLOWED_HOSTS
               value: "*"
             - name: PAPERLESS_TIKA_ENABLED
