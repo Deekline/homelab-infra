@@ -8,3 +8,4 @@ external_secrets:
   PROXMOX_OIDC_CLIENT_SECRET: kv:secret:docker/proxmox/oidc:client_secret
   SPARKYFITNESS_OIDC_CLIENT_SECRET: kv:secret:docker/sparkyfitness/oidc:client_secret
   VIKUNJA_OIDC_CLIENT_SECRET: kv:secret:oidc/vikunja:client_secret
+  PAPERLESS_OIDC_CLIENT_SECRET: kv:secret:oidc/paperless:client_secret
