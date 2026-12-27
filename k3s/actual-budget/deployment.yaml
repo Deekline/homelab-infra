@@ -31,9 +31,20 @@ spec:
           env:
             - name: TZ
               value: Europe/Warsaw
+            - name: ACTUAL_OPENID_DISCOVERY_URL
+              value: https://authentik.${DOMAIN}/application/o/actual-budget/
+            - name: ACTUAL_OPENID_CLIENT_ID
+              value: actual-budget
+            - name: ACTUAL_OPENID_CLIENT_SECRET_FILE
+              value: /etc/actual-oidc/client_secret
+            - name: ACTUAL_OPENID_SERVER_HOSTNAME
+              value: https://budget.${DOMAIN}
           volumeMounts:
             - name: data
               mountPath: /data
+            - name: oidc
+              mountPath: /etc/actual-oidc
+              readOnly: true
           startupProbe:
             httpGet:
               path: /
@@ -63,6 +74,9 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: actual-budget-data
+        - name: oidc
+          secret:
+            secretName: actual-budget-oidc
 ---
 apiVersion: v1
 kind: Service
