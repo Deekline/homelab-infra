@@ -43,7 +43,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: vikunja
-          image: vikunja/vikunja:2.8.0
+          image: vikunja/vikunja:2.9.1@sha256:16a1048ae97df4a591b5f58e7481445c96a1fbc66bf63c0d76533259612f200a
           ports:
             - name: http
               containerPort: 3456
